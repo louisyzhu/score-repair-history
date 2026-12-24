@@ -36,7 +36,7 @@
   <p class="text">A venue reviews a benchmark once, when it accepts the paper that introduces it, and the field then uses the benchmark for years. Audits find errors in the questions, and other projects repair them. We ask whether news of those repairs reaches the documents that print the score.</p>
 
   <figure class="wide sheet">
-    <div class="score"><b>88.5</b><p>DeepSeek-V3 on MMLU<br>Technical report, page 6</p></div>
+    <div class="score"><b>88.5</b><p><span class="nb">DeepSeek-V3</span> on MMLU<br>Technical report, page 6</p></div>
     <dl>
       <div class="here"><dt>Variant and version</dt><dd>MMLU, Hendrycks et al. (2021)</dd><dd>Name beside the score, reference on page 24</dd></div>
       <div><dt>Implementation</dt><dd>simple-evals prompts</dd><dd>Page 30 of the report</dd></div>
@@ -50,19 +50,19 @@
 
 <section aria-labelledby="h1">
   <h2 id="h1">The order of models differs on the corrected test</h2>
-  <p class="text">The MMLU-Redux project annotated 5,700 MMLU questions again and estimated that 6.49% of the test contains errors. The DeepSeek-V3 report prints both versions in one table. Llama 3.1 405B leads the original test by 0.1 points and comes fourth of seven on the corrected one. The report explains the second row in a paragraph that sits 26 pages after its headline score.</p>
+  <p class="text">The <span class="nb">MMLU-Redux</span> project annotated 5,700 MMLU questions again and estimated that 6.49% of the test contains errors. The <span class="nb">DeepSeek-V3</span> report prints both versions in one table. Llama 3.1 405B leads the original test by 0.1 points and comes fourth of seven on the corrected one. The report explains the second row in a paragraph that sits 26 pages after its headline score.</p>
   <figure class="loop">
     <video id="loop" autoplay muted loop playsinline poster="media/poster.jpg" width="1200" height="1200" aria-label="Seven chat models ranked on MMLU and on MMLU-Redux. Llama 3.1 405B falls from first to fourth and DeepSeek-V3 rises to first. Below, 77 empty boxes stand for the 77 passages in 16 model reports, none of which mentions errors in the test.">
       <source src="media/repair-history-loop.mp4" type="video/mp4">
     </video>
-    <figcaption><b>Figure 2.</b> Scores from Table 6 of the DeepSeek-V3 report. The report prompts the two tests differently, with simple-evals prompts for MMLU and a zero-shot format for MMLU-Redux, and MMLU-Redux covers a subset of the questions. Corrections may therefore account for only part of the change in order. The 77 passages include 27 from before June 2024. <button type="button" class="play" data-for="loop">Pause</button></figcaption>
+    <figcaption><b>Figure 2.</b> Scores from Table 6 of the <span class="nb">DeepSeek-V3</span> report. The report prompts the two tests differently, with simple-evals prompts for MMLU and a zero-shot format for <span class="nb">MMLU-Redux</span>, and <span class="nb">MMLU-Redux</span> covers a subset of the questions. Corrections may therefore account for only part of the change in order. The 77 passages include 27 from before June 2024. <button type="button" class="play" data-for="loop">Pause</button></figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="h2">
   <h2 id="h2">What a score carries where it is reported</h2>
   <p class="text">We collected every passage that reports an MMLU-family score in 26 documents and recorded which of six qualifications stands beside it. Repair papers attach 1.70 of the six on average and model reports 1.05. None of the 77 passages in model reports mentions errors in the items.</p>
-  <p class="text next">Of those 77, 27 predate June 2024, when MMLU-Pro and MMLU-Redux appeared. Of the 49 after that month, 28 report the original English MMLU, and 19 of these print a repaired variant beside it without the reason. Three of the 16 reports mention item errors in some other place.</p>
+  <p class="text next">Of those 77, 27 predate June 2024, when <span class="nb">MMLU-Pro</span> and <span class="nb">MMLU-Redux</span> appeared. Of the 49 after that month, 28 report the original English MMLU, and 19 of these print a repaired variant beside it without the reason. Three of the 16 reports mention item errors in some other place.</p>
   <figure class="wide">
     <svg id="matrix" role="img" aria-label="A grid of 168 passages by six qualifications. Implementation is stated most often. Item error is empty for all 77 passages in model reports."></svg>
     <div class="pick">
@@ -78,13 +78,13 @@
   <p class="text">No author appears on more than one of the five repair papers or on the original. Each repair supplies a part of the line that a score needs.</p>
   <figure class="wide">
     <table>
-      <caption><b>Table 1.</b> Each design choice that made MMLU comparable left room for a defect that a later project documented. KMMLU and Global-MMLU are also new tests, and we count them as repairs of the claim to generality.</caption>
+      <caption><b>Table 1.</b> Each design choice that made MMLU comparable left room for a defect that a later project documented. KMMLU and <span class="nb">Global-MMLU</span> are also new tests, and we count them as repairs of the claim to generality.</caption>
       <thead><tr><th scope="col">Design choice</th><th scope="col">Defect documented later</th><th scope="col">Repair, all 2024</th><th scope="col">What the repair adds</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Items from public sources, scored as one figure</th><td data-h="Defect">Errors in an estimated 6.49% of questions</td><td data-h="Repair">MMLU-Redux</td><td data-h="Adds">Error rate of the items</td></tr>
-        <tr><th scope="row">Four answer options</th><td data-h="Defect">Saturation near 87%, and swings of 4 to 5% from prompt wording alone</td><td data-h="Repair">MMLU-Pro</td><td data-h="Adds">The prompt, and a saturation flag for the maintainer&rsquo;s record</td></tr>
-        <tr><th scope="row">Public release, with scoring code that each user can replace</th><td data-h="Defect">Contamination of training data, and scores of 0.488, 0.636 and 0.637 for one model under three implementations</td><td data-h="Repair">MMLU-CF</td><td data-h="Adds">Contamination check. A leaderboard post of 2023 supplied the implementation</td></tr>
-        <tr><th scope="row">57 subjects from English-language examinations</th><td data-h="Defect">Culturally sensitive knowledge needed for 28% of sampled questions</td><td data-h="Repair">KMMLU and Global-MMLU</td><td data-h="Adds">Scope of the claim</td></tr>
+        <tr><th scope="row">Items from public sources, scored as one figure</th><td data-h="Defect">Errors in an estimated 6.49% of questions</td><td data-h="Repair"><span class="nb">MMLU-Redux</span></td><td data-h="Adds">Error rate of the items</td></tr>
+        <tr><th scope="row">Four answer options</th><td data-h="Defect">Saturation near 87%, and swings of 4 to 5% from prompt wording alone</td><td data-h="Repair"><span class="nb">MMLU-Pro</span></td><td data-h="Adds">The prompt, and a saturation flag for the maintainer&rsquo;s record</td></tr>
+        <tr><th scope="row">Public release, with scoring code that each user can replace</th><td data-h="Defect">Contamination of training data, and scores of 0.488, 0.636 and 0.637 for one model under three implementations</td><td data-h="Repair"><span class="nb">MMLU-CF</span></td><td data-h="Adds">Contamination check. A leaderboard post of 2023 supplied the implementation</td></tr>
+        <tr><th scope="row">57 subjects from English-language examinations</th><td data-h="Defect">Culturally sensitive knowledge needed for 28% of sampled questions</td><td data-h="Repair">KMMLU and <span class="nb">Global-MMLU</span></td><td data-h="Adds">Scope of the claim</td></tr>
       </tbody>
     </table>
   </figure>

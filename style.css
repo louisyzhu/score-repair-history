@@ -93,3 +93,5 @@ main>section:last-child{margin-bottom:110px}
   #read{min-height:9.5em}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.nb{white-space:nowrap}
+p,li,dd,figcaption,caption{text-wrap:pretty}
