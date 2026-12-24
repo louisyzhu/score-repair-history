@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Score Should Travel With Its Repair History</title>
+<meta name="description" content="Five projects repaired the MMLU benchmark in 2024. Of the 49 passages in later model reports that print an MMLU score, none mentions errors in the test. Position paper by Louis Yiven Zhu, University of Oxford.">
+<link rel="canonical" href="https://louisyzhu.github.io/score-repair-history/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Score Should Travel With Its Repair History">
+<meta property="og:description" content="Five projects repaired the MMLU benchmark in 2024. Of the 49 passages in later model reports that print an MMLU score, none mentions errors in the test.">
+<meta property="og:url" content="https://louisyzhu.github.io/score-repair-history/">
+<meta property="og:image" content="https://louisyzhu.github.io/score-repair-history/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFF3F0">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/b612-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>A Score Should Travel With Its Repair History</h1>
+  <p><a href="https://louisyzhu.github.io/">Louis Yiven Zhu</a><br>University of Oxford<br>October 2026</p>
+  <nav aria-label="Paper links">
+    <a href="https://doi.org/10.31235/osf.io/7bg8r_v2">Paper</a>
+    <a href="https://github.com/louisyzhu/score-repair-history">Data and code</a>
+    <a href="#cite">Cite</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section aria-label="Position">
+  <p class="text">A venue reviews a benchmark once, when it accepts the paper that introduces it, and the field then uses the benchmark for years. Audits find errors in the questions, and other projects repair them. We ask whether news of those repairs reaches the documents that print the score.</p>
+
+  <figure class="wide sheet">
+    <div class="score"><b>88.5</b><p>DeepSeek-V3 on MMLU<br>Technical report, page 6</p></div>
+    <dl>
+      <div class="here"><dt>Variant and version</dt><dd>MMLU, Hendrycks et al. (2021)</dd><dd>Name beside the score, reference on page 24</dd></div>
+      <div><dt>Implementation</dt><dd>simple-evals prompts</dd><dd>Page 30 of the report</dd></div>
+      <div><dt>Contamination check</dt><dd>None reported</dd><dd>Nowhere in the report</dd></div>
+      <div><dt>Error rate of the items</dt><dd>6.49% of questions, estimated</dd><dd>Another paper, Gema et al. (2025)</dd></div>
+      <div><dt>Scope of the claim</dt><dd>English-language examinations in 57 subjects</dd><dd>Another paper, Hendrycks et al. (2021)</dd></div>
+    </dl>
+    <figcaption><b>Figure 1.</b> The five parts of the line that we propose for every reported score, filled in for one example. The last entry in each column says where a reader finds that part today. The estimate of the error rate appeared in January 2025, after the first release of the report.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="h1">
+  <h2 id="h1">The order of models differs on the corrected test</h2>
+  <p class="text">The MMLU-Redux project annotated 5,700 MMLU questions again and estimated that 6.49% of the test contains errors. The DeepSeek-V3 report prints both versions in one table. Llama 3.1 405B leads the original test by 0.1 points and comes fourth of seven on the corrected one. The report explains the second row in a paragraph that sits 26 pages after its headline score.</p>
+  <figure class="loop">
+    <video id="loop" autoplay muted loop playsinline poster="media/poster.jpg" width="1200" height="1200" aria-label="Seven chat models ranked on MMLU and on MMLU-Redux. Llama 3.1 405B falls from first to fourth and DeepSeek-V3 rises to first. Below, 77 empty boxes stand for the 77 passages in 16 model reports, none of which mentions errors in the test.">
+      <source src="media/repair-history-loop.mp4" type="video/mp4">
+    </video>
+    <figcaption><b>Figure 2.</b> Scores from Table 6 of the DeepSeek-V3 report. The report prompts the two tests differently, with simple-evals prompts for MMLU and a zero-shot format for MMLU-Redux, and MMLU-Redux covers a subset of the questions. Corrections may therefore account for only part of the change in order. The 77 passages include 27 from before June 2024. <button type="button" class="play" data-for="loop">Pause</button></figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="h2">
+  <h2 id="h2">What a score carries where it is reported</h2>
+  <p class="text">We collected every passage that reports an MMLU-family score in 26 documents and recorded which of six qualifications stands beside it. Repair papers attach 1.70 of the six on average and model reports 1.05. None of the 77 passages in model reports mentions errors in the items.</p>
+  <p class="text next">Of those 77, 27 predate June 2024, when MMLU-Pro and MMLU-Redux appeared. Of the 49 after that month, 28 report the original English MMLU, and 19 of these print a repaired variant beside it without the reason. Three of the 16 reports mention item errors in some other place.</p>
+  <figure class="wide">
+    <svg id="matrix" role="img" aria-label="A grid of 168 passages by six qualifications. Implementation is stated most often. Item error is empty for all 77 passages in model reports."></svg>
+    <div class="pick">
+      <label for="event">Passage</label><input id="event" type="range" min="0" max="167" step="1" value="0">
+      <div id="read" aria-live="polite"></div>
+    </div>
+    <figcaption><b>Figure 3.</b> Each column is one passage that reports a score, and a filled cell is a qualification attached to it. Documents run from the earliest to the latest within each class. Brackets give 95% bootstrap intervals that resample documents, and the construction paper is a single document. Two further passages come from a leaderboard post and support no comparison.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="h3">
+  <h2 id="h3">Five projects repaired four defects</h2>
+  <p class="text">No author appears on more than one of the five repair papers or on the original. Each repair supplies a part of the line that a score needs.</p>
+  <figure class="wide">
+    <table>
+      <caption><b>Table 1.</b> Each design choice that made MMLU comparable left room for a defect that a later project documented. KMMLU and Global-MMLU are also new tests, and we count them as repairs of the claim to generality.</caption>
+      <thead><tr><th scope="col">Design choice</th><th scope="col">Defect documented later</th><th scope="col">Repair, all 2024</th><th scope="col">What the repair adds</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Items from public sources, scored as one figure</th><td data-h="Defect">Errors in an estimated 6.49% of questions</td><td data-h="Repair">MMLU-Redux</td><td data-h="Adds">Error rate of the items</td></tr>
+        <tr><th scope="row">Four answer options</th><td data-h="Defect">Saturation near 87%, and swings of 4 to 5% from prompt wording alone</td><td data-h="Repair">MMLU-Pro</td><td data-h="Adds">The prompt, and a saturation flag for the maintainer&rsquo;s record</td></tr>
+        <tr><th scope="row">Public release, with scoring code that each user can replace</th><td data-h="Defect">Contamination of training data, and scores of 0.488, 0.636 and 0.637 for one model under three implementations</td><td data-h="Repair">MMLU-CF</td><td data-h="Adds">Contamination check. A leaderboard post of 2023 supplied the implementation</td></tr>
+        <tr><th scope="row">57 subjects from English-language examinations</th><td data-h="Defect">Culturally sensitive knowledge needed for 28% of sampled questions</td><td data-h="Repair">KMMLU and Global-MMLU</td><td data-h="Adds">Scope of the claim</td></tr>
+      </tbody>
+    </table>
+  </figure>
+</section>
+
+<section aria-labelledby="h4">
+  <h2 id="h4">Three norms and what each would cost</h2>
+  <p class="text">None of the norms requires a new body. Each asks an existing actor to treat the benchmark as part of its responsibility.</p>
+  <figure class="wide">
+    <table class="norms">
+      <caption><b>Table 2.</b> The norms, the actors who can enforce them and the cost to those actors.</caption>
+      <thead><tr><th scope="col">Norm</th><th scope="col">What it requires</th><th scope="col">Who can enforce it</th><th scope="col">Cost to them</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A score travels with its repair history</th><td data-h="Requires">Every reported score names its variant and version, implementation, contamination check, error rate and scope</td><td data-h="Enforced by">Venues, leaderboards and governance bodies</td><td data-h="Cost">One line per score, one checklist item per venue and one field per leaderboard</td></tr>
+        <tr><th scope="row">Instruments are reviewed across their use</th><td data-h="Requires">Each accepted benchmark names a maintainer and keeps an errata page, and audits become citable</td><td data-h="Enforced by">Datasets and benchmarks tracks, and hosting platforms</td><td data-h="Cost">A maintainer and an errata page per benchmark, and one short-paper track per venue</td></tr>
+        <tr><th scope="row">Maintenance is credited and funded</th><td data-h="Requires">Contributor roles name benchmark maintenance, and funders support a registry of variants and known defects</td><td data-h="Enforced by">Journals, conferences and funders</td><td data-h="Cost">One contributor role and one standing registry grant</td></tr>
+      </tbody>
+    </table>
+  </figure>
+</section>
+
+<section aria-labelledby="h5">
+  <h2 id="h5">Write the line for a score</h2>
+  <p class="text">The form starts with the example from Figure 1. Replace the entries with your own. An empty field appears in the line as not stated.</p>
+  <form class="wide build" id="build" autocomplete="off">
+    <div class="fields">
+      <label class="half">Model<input name="model" value="DeepSeek-V3"></label>
+      <label class="half">Score<input name="score" value="88.5"></label>
+      <label>Benchmark, variant and version<input name="benchmark" value="MMLU (Hendrycks et al., 2021)"></label>
+      <label>Implementation and version<input name="implementation" value="simple-evals prompts"></label>
+      <label>Contamination check<input name="contamination_check" value="no contamination check reported"></label>
+      <label>Error rate from the latest audit<input name="item_error_rate" value="6.49% of questions estimated to contain errors (Gema et al., 2025)"></label>
+      <label>Scope of the claim<input name="scope" value="English-language examinations in 57 subjects"></label>
+    </div>
+    <div class="outs">
+      <h3 id="o1">As a sentence</h3>
+      <p id="prose" class="out" role="status"></p>
+      <button type="button" class="copy" data-copy="prose">Copy the sentence</button>
+      <h3 id="o2">As metadata</h3>
+      <pre id="meta" class="out" tabindex="0"></pre>
+      <button type="button" class="copy" data-copy="meta">Copy the metadata</button>
+    </div>
+  </form>
+</section>
+
+<section aria-labelledby="h6">
+  <h2 id="h6">Limits of the count</h2>
+  <p class="text">The evidence concerns one benchmark family. On a second benchmark, Humanity&rsquo;s Last Exam, none of 14 passages in nine model releases of 2026 mentions errors in the items either, although two of them link to a document that does. We did not preregister the count. Every coder was a Claude model working under our written rules, so agreement between passes shows how stably the rules apply. A qualification counts only when it stands beside the score or in a place the passage points to, and some reports state it elsewhere.</p>
+</section>
+
+<section id="cite" aria-labelledby="h7">
+  <h2 id="h7">Paper, data and citation</h2>
+  <div class="text">
+    <ul>
+      <li><a href="https://doi.org/10.31235/osf.io/7bg8r_v2">Paper</a> on SocArXiv</li>
+      <li><a href="https://github.com/louisyzhu/score-repair-history">Data, coding rules and code</a> on GitHub</li>
+      <li><a href="https://doi.org/10.5281/zenodo.23113021">Archived release</a> on Zenodo</li>
+    </ul>
+    <p>A position paper at the NeurIPS 2026 workshop on AI for Meta-Science.</p>
+    <pre id="bib" tabindex="0">@misc{zhu2026repair,
+  title = {Position: A Score Should Travel With Its Repair History},
+  author = {Zhu, Louis Yiven},
+  year = {2026},
+  publisher = {SocArXiv},
+  doi = {10.31235/osf.io/7bg8r_v2}
+}</pre>
+    <button type="button" class="copy" data-copy="bib">Copy BibTeX</button>
+  </div>
+</section>
+</main>
+<noscript><p class="text">The passage browser and the form need JavaScript. The data files on GitHub hold the same records.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
