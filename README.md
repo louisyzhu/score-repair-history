@@ -1,8 +1,5 @@
-# Website for "A Score Should Travel With Its Repair History"
+# A Score Should Travel With Its Repair History
 
-This branch holds the website at https://louisyzhu.github.io/score-repair-history/ . It is plain HTML and CSS, with no build step and no third-party requests.
+The website for this paper is now part of https://louisyzhu.github.io/ at https://louisyzhu.github.io/papers/repair-history/
 
-- Paper: https://doi.org/10.31235/osf.io/7bg8r_v2
-- `index.html` holds the text, `style.css` the style that all of the paper pages share, and `media/` the animation and its still.
-
-To change the site, edit the files on this branch and push. GitHub publishes the new version within a few minutes.
+This branch only forwards the old address. Earlier versions of the page are in its history.
